@@ -4,7 +4,7 @@ permalink: /research/
 title: research
 description:
 nav: true
-nav_order: 2
+nav_order: 5
 ---
 
 I am interested in how nervous systems evolve to give rise to new behaviors, with a particular focus on olfaction across insects and vertebrates.
