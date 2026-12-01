@@ -7,32 +7,40 @@ nav_order: 3
 ---
 
 <style>
-.mosquito-hero {
-  position: relative;
-  width: 100vw;
-  margin-inline: calc(50% - 50vw);
-  min-height: clamp(180px, 24vw, 320px);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  margin-bottom: 2rem;
-  background: #202820;
-  color: white;
-}
-
 html {
   overflow-x: clip;
 }
 
-.mosquito-hero video,
+.mosquito-hero {
+  position: relative;
+  width: 100vw;
+  height: clamp(180px, 24vw, 320px);
+  margin-inline: calc(50% - 50vw);
+  margin-bottom: 2rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #202820;
+  color: white;
+}
+
+.mosquito-video-grid,
 .mosquito-hero::after {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
 }
 
-.mosquito-hero video {
+.mosquito-video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.mosquito-video-grid video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
   object-fit: contain;
 }
 
@@ -44,12 +52,12 @@ html {
 
 .mosquito-hero h1,
 .mosquito-hero button {
-  position: relative;
   z-index: 1;
   color: white;
 }
 
 .mosquito-hero h1 {
+  position: relative;
   margin: 0;
   padding: 1rem;
   text-align: center;
@@ -65,43 +73,70 @@ html {
   border-radius: 0.25rem;
   background: rgba(0, 0, 0, 0.6);
 }
+
+@media (max-width: 576px) {
+  .mosquito-hero {
+    height: 320px;
+  }
+
+  .mosquito-video-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+}
 </style>
 
 <section class="mosquito-hero">
-  <video id="mosquito-video" muted loop playsinline preload="metadata"
-         aria-hidden="true">
-    <source src="{{ '/assets/video/flower.mp4' | relative_url }}"
-            type="video/mp4">
-  </video>
+  <div class="mosquito-video-grid" aria-hidden="true">
+    <video muted loop playsinline preload="metadata">
+      <source src="{{ '/assets/video/soil.mp4' | relative_url }}" type="video/mp4">
+    </video>
+    <video muted loop playsinline preload="metadata">
+      <source src="{{ '/assets/video/poop.mp4' | relative_url }}" type="video/mp4">
+    </video>
+  </div>
 
   <h1>Mosquito Research</h1>
-  <button id="mosquito-video-toggle" type="button">Play background video</button>
+  <button id="mosquito-video-toggle" type="button">Play background videos</button>
 </section>
 
 During my postdoc, I am following the natural history of the dengue mosquito Aedes aegypti. Around 5,000 years ago, it began to specialize on humans, evolving from an ancestor that bit a variety of animals. I study how the anatomy and function of olfactory circuits differ between host-generalist and human-specialist mosquitoes, and how these differences relate to the evolution of host preference.
 
 <script>
-  const video = document.getElementById("mosquito-video");
+(() => {
+  const videos = Array.from(document.querySelectorAll(".mosquito-video-grid video"));
   const toggle = document.getElementById("mosquito-video-toggle");
 
   function updateButton() {
-    toggle.textContent = video.paused
-      ? "Play background video"
-      : "Pause background video";
+    toggle.textContent = videos.some(video => !video.paused)
+      ? "Pause background videos"
+      : "Play background videos";
   }
 
-  video.addEventListener("play", updateButton);
-  video.addEventListener("pause", updateButton);
+  function playVideos() {
+    for (const video of videos) {
+      video.playbackRate = 2;
+      video.play().catch(updateButton);
+    }
+  }
+
+  for (const video of videos) {
+    video.muted = true;
+    video.defaultPlaybackRate = 2;
+    video.addEventListener("play", updateButton);
+    video.addEventListener("pause", updateButton);
+  }
 
   toggle.addEventListener("click", () => {
-    if (video.paused) {
-      video.play().catch(updateButton);
+    if (videos.some(video => !video.paused)) {
+      videos.forEach(video => video.pause());
     } else {
-      video.pause();
+      playVideos();
     }
   });
 
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    video.play().catch(updateButton);
+    playVideos();
   }
+})();
 </script>
