@@ -13,6 +13,7 @@ html {
 
 .mosquito-hero {
   position: relative;
+  isolation: isolate;
   width: 100vw;
   height: clamp(180px, 24vw, 320px);
   margin-inline: calc(50% - 50vw);
@@ -20,8 +21,8 @@ html {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #202820;
-  color: white;
+  background: #000;
+  color: #fff;
 }
 
 .mosquito-video-grid,
@@ -32,7 +33,7 @@ html {
 
 .mosquito-video-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr);
 }
 
@@ -53,7 +54,7 @@ html {
 .mosquito-hero h1,
 .mosquito-hero button {
   z-index: 1;
-  color: white;
+  color: #fff;
 }
 
 .mosquito-hero h1 {
@@ -69,20 +70,13 @@ html {
   right: 1rem;
   bottom: 1rem;
   padding: 0.4rem 0.75rem;
-  border: 1px solid white;
+  border: 1px solid #fff;
   border-radius: 0.25rem;
   background: rgba(0, 0, 0, 0.6);
 }
 
-@media (max-width: 576px) {
-  .mosquito-hero {
-    height: 320px;
-  }
-
-  .mosquito-video-grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-  }
+.post-header .post-title {
+  display: none;
 }
 </style>
 
@@ -94,6 +88,9 @@ html {
     <video muted loop playsinline preload="metadata">
       <source src="{{ '/assets/video/poop.mp4' | relative_url }}" type="video/mp4">
     </video>
+    <video muted loop playsinline preload="metadata">
+      <source src="{{ '/assets/video/flower.mp4' | relative_url }}" type="video/mp4">
+    </video>
   </div>
 
   <h1>Mosquito Research</h1>
@@ -104,7 +101,7 @@ During my postdoc, I am following the natural history of the dengue mosquito Aed
 
 <script>
 (() => {
-  const videos = Array.from(document.querySelectorAll(".mosquito-video-grid video"));
+  const videos = [...document.querySelectorAll(".mosquito-video-grid video")];
   const toggle = document.getElementById("mosquito-video-toggle");
 
   function updateButton() {
@@ -120,12 +117,26 @@ During my postdoc, I am following the natural history of the dengue mosquito Aed
     }
   }
 
-  for (const video of videos) {
+  videos.forEach((video, index) => {
     video.muted = true;
     video.defaultPlaybackRate = 2;
     video.addEventListener("play", updateButton);
     video.addEventListener("pause", updateButton);
-  }
+
+    if (index === 0) return;
+
+    function setStartingPosition() {
+      if (Number.isFinite(video.duration) && video.duration > 0) {
+        video.currentTime = video.duration * index / videos.length;
+      }
+    }
+
+    if (video.readyState >= 1) {
+      setStartingPosition();
+    } else {
+      video.addEventListener("loadedmetadata", setStartingPosition, { once: true });
+    }
+  });
 
   toggle.addEventListener("click", () => {
     if (videos.some(video => !video.paused)) {
