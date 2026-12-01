@@ -11,6 +11,10 @@ html {
   overflow-x: clip;
 }
 
+.post-header .post-title {
+  display: none;
+}
+
 .mosquito-hero {
   position: relative;
   isolation: isolate;
@@ -75,8 +79,15 @@ html {
   background: rgba(0, 0, 0, 0.6);
 }
 
-.post-header .post-title {
-  display: none;
+.mosquito-image-banner {
+  width: 100vw;
+  margin: 3rem calc(50% - 50vw);
+}
+
+.mosquito-image-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 </style>
 
@@ -93,11 +104,18 @@ html {
     </video>
   </div>
 
-  <h1>odor blend encoding</h1>
+  <h1>Mosquito Research</h1>
   <button id="mosquito-video-toggle" type="button">Play background videos</button>
 </section>
 
 During my postdoc, I am following the natural history of the dengue mosquito Aedes aegypti. Around 5,000 years ago, it began to specialize on humans, evolving from an ancestor that bit a variety of animals. I study how the anatomy and function of olfactory circuits differ between host-generalist and human-specialist mosquitoes, and how these differences relate to the evolution of host preference.
+
+<figure class="mosquito-image-banner">
+  <img src="{{ '/assets/img/transgenics.jpg' | relative_url }}"
+       alt="Describe what the image shows"
+       loading="lazy"
+       decoding="async">
+</figure>
 
 <script>
 (() => {
