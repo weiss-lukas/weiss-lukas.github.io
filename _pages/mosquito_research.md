@@ -11,7 +11,7 @@ nav_order: 3
   position: relative;
   width: 100vw;
   margin-inline: calc(50% - 50vw);
-  min-height: clamp(260px, 42vw, 520px);
+  min-height: clamp(180px, 24vw, 320px);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -33,7 +33,7 @@ html {
 }
 
 .mosquito-hero video {
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .mosquito-hero::after {
