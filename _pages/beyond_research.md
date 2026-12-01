@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Beyond Research
+title: beyond research
 permalink: /beyond_research/
 nav: true
 nav_order: 4
