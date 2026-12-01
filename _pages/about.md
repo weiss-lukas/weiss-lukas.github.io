@@ -24,35 +24,33 @@ latest_posts:
 ---
 
 <style>
+html {
+  overflow-x: clip;
+}
+
 .post-header {
-  position: relative;
-  isolation: isolate;
-  padding-top: 130px;
+  padding-top: 0;
   margin-bottom: 20px;
 }
 
 .post-header::before {
   content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 230px;
-  background-image: url('{{ "/assets/img/Picture1.png" | relative_url }}');
-  background-size: contain;
-  background-position: top center;
-  background-repeat: no-repeat;
+  display: block;
+  position: static;
+  width: 100vw;
+  height: clamp(140px, 22vw, 320px);
+  margin-inline: calc(50% - 50vw);
+  margin-bottom: 24px;
+  background: url('{{ "/assets/img/Picture1.png" | relative_url }}')
+    center / cover no-repeat;
   opacity: 0.35;
-  z-index: -1;
   pointer-events: none;
 }
 
 .profile {
-  position: relative;
-  margin-top: -65px;
-  z-index: 2;
+  margin-top: 0;
 }
-  
+
 .profile img {
   border: none !important;
   border-radius: 50% !important;
@@ -62,39 +60,10 @@ latest_posts:
   box-shadow: none !important;
 }
 
-/* Hide artwork in dark mode */
 html[data-theme="dark"] .post-header::before {
   display: none;
 }
 
-html[data-theme="dark"] .post-header {
-  padding-top: 0;
-}
-
-html[data-theme="dark"] .profile {
-  margin-top: 0;
-}
-
-/* Mobile layout */
-@media (max-width: 576px) {
-  .post-header {
-    padding-top: 85px;
-  }
-
-  .post-header::before {
-    height: 160px;
-  }
-
-  .profile {
-    margin-top: 0;
-  }
-
-  html[data-theme="dark"] .post-header {
-    padding-top: 0;
-  }
-}
-  
-/* Social media icons */
 .social .contact-icons {
   font-size: 2.5rem !important;
 }
@@ -102,15 +71,12 @@ html[data-theme="dark"] .profile {
 .social .contact-icons a {
   margin: 0 6px;
 }
-  
 </style>
 
-I am a neuroscientist interested in how nervous systems evolve to give rise to novel behaviors. My research lies at the intersection of neuroethology, evolutionary biology, and sensory neuroscience.
+I love a good story. Whether it’s a book, a song, a journey, or a scientific investigation, I’m drawn to suspense, a plot twist, and a satisfying resolution.
 
-I am particularly interested in the different modes of evolution through which neural circuits can change as animals adapt to new ecological niches. My interests span both insects and vertebrates, with a special focus on olfaction.
+Over the course of my career, I’ve come to see evolution as the source of some of the best stories. How animals evolve new behaviors can be a beautiful tale of genetic, neural, and morphological change. During my PhD in Prof. Ivan Manzini’s lab at the Universities of Göttingen and Giessen, I studied how amphibians adapt to life at the [interface between water and land](https://doi.org/10.1007/s00441-020-03377-5), focusing on [metamorphosis](https://doi.org/10.1007/s00441-021-03527-3) and [evolutionary changes in olfactory circuits](https://doi.org/10.1002/cne.24887).
 
-## Current research: Evolution of olfactory circuits during host specialization in mosquitoes
+During my postdoc, I am following the natural history of the dengue mosquito Aedes aegypti. Around 5,000 years ago, it began to specialize on humans, evolving from an ancestor that bit a variety of animals. I study how the anatomy and function of olfactory circuits differ between host-generalist and human-specialist mosquitoes, and how these differences relate to the evolution of host preference.
 
-How does the nervous system evolve as animals adapt to new ecological niches?
-
-In my current research at Princeton University, I investigate how the mosquito *Aedes aegypti* reshaped its olfactory circuits as it evolved to specialize on human hosts. By combining comparative neuroanatomy, functional imaging, neurogenetics, and behavior, I aim to understand how evolutionary changes in sensory circuits give rise to novel behavioral preferences.
+In my future research, I want to uncover more of the story of how mosquitoes adapted to humans. How did they come to enter our houses and find our water stores to lay their eggs? Did different mosquito species evolve these traits independently? There are still more chapters of this story to uncover.
