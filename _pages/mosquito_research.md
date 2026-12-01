@@ -70,7 +70,7 @@ html {
 <section class="mosquito-hero">
   <video id="mosquito-video" muted loop playsinline preload="metadata"
          aria-hidden="true">
-    <source src="{{ '/assets/flower.mp4' | relative_url }}"
+    <source src="{{ '/assets/video/flower.mp4' | relative_url }}"
             type="video/mp4">
   </video>
 
