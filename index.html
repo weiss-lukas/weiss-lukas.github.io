@@ -27,27 +27,43 @@ html {
   overflow-x: clip;
 }
 
-.post-header {
-  padding-top: 0;
-  margin-bottom: 20px;
+body {
+  --about-banner-height: clamp(140px, 22vw, 320px);
+  position: relative;
+  isolation: isolate;
 }
 
-.post-header::before {
+body::before {
   content: "";
-  display: block;
-  position: static;
-  width: 100vw;
-  height: clamp(140px, 22vw, 320px);
-  margin-inline: calc(50% - 50vw);
-  margin-bottom: 24px;
-  background: url('/assets/img/antenna.png')
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--about-banner-height);
+  background: url('/assets/img/Picture1.png')
     center / cover no-repeat;
-  opacity: 0.8;
+  opacity: 0.35;
+  z-index: -1;
   pointer-events: none;
 }
 
+#navbar {
+  background-color: color-mix(in srgb, var(--global-bg-color) 55%, transparent);
+  backdrop-filter: blur(6px);
+  opacity: 1;
+}
+
+.post-header {
+  padding-top: max(0px, calc(var(--about-banner-height) - 5rem));
+  margin-bottom: 20px;
+}
+
 .profile {
-  margin-top: -28px;
+  margin-top: 0;
+}
+
+@media (min-width: 992px) {
+  .profile {
+    margin-top: -28px;
+  }
 }
 
 .profile img {
@@ -59,8 +75,16 @@ html {
   box-shadow: none !important;
 }
 
-html[data-theme="dark"] .post-header::before {
+html[data-theme="dark"] body::before {
   display: none;
+}
+
+html[data-theme="dark"] #navbar {
+  background-color: var(--global-bg-color);
+}
+
+html[data-theme="dark"] .post-header {
+  padding-top: 0;
 }
 
 .social .contact-icons {
