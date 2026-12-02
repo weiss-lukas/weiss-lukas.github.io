@@ -10,7 +10,7 @@ html[data-theme="dark"] {
 
 @media (min-width: 576px) and (hover: hover) and (pointer: fine) {
   #navbar .dropdown:has(.dropdown-item[href$="/beyond_research/music/"]):hover > .dropdown-menu,
-  #navbar .dropdown:has(.dropdown-item[href$="/amphibian-research/"]):hover > .dropdown-menu {
+  #navbar .dropdown:has(.dropdown-item[href$="/research/amphibian-research/"]):hover > .dropdown-menu {
     display: block;
     margin-top: 0;
   }
