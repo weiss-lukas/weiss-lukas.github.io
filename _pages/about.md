@@ -43,12 +43,12 @@ html {
   margin-bottom: 24px;
   background: url('{{ "/assets/img/antenna.png" | relative_url }}')
     center / cover no-repeat;
-  opacity: 0.35;
+  opacity: 0.8;
   pointer-events: none;
 }
 
 .profile {
-  margin-top: 0;
+  margin-top: -28px;
 }
 
 .profile img {
