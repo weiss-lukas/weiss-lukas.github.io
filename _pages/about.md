@@ -7,7 +7,7 @@ subtitle: 'C.V. Starr Postdoctoral Fellow<br><a href="https://pni.princeton.edu/
 profile:
   align: right
   image: lukas-weiss2.jpeg
-  image_circular: true
+  image_circular: false
 
 selected_papers: false
 social: true
@@ -63,7 +63,7 @@ body::before {
 
 @media (min-width: 992px) {
   .profile {
-    margin-top: -28px;
+    margin-top: -80px;
   }
 }
 
