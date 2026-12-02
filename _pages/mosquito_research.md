@@ -4,6 +4,7 @@ title: mosquito Research
 permalink: /mosquito-research/
 nav: false
 nav_order: 3
+---
 <style>
 html {
   overflow-x: clip;
