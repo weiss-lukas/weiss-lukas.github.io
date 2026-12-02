@@ -101,7 +101,7 @@ I sing with the [New York City Gay Men’s Chorus](https://nycgmc.org/).
     return;
   }
 
-  const drawingUrl = {{ '/assets/img/hand-drawn-map.webp' | relative_url | jsonify }};
+  const drawingUrl = {{ '/assets/img/hand-drawn-map.webp.png' | relative_url | jsonify }};
   const drawing = new Image();
   drawing.src = drawingUrl;
 
