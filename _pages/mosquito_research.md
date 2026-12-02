@@ -1,10 +1,11 @@
 ---
 layout: page
-title: mosquito Research
+title: Mosquito Research
 permalink: /mosquito-research/
 nav: false
 nav_order: 3
 ---
+
 <style>
 html {
   overflow-x: clip;
@@ -88,6 +89,8 @@ html {
   width: 100%;
   height: auto;
 }
+</style>
+
 <section class="mosquito-hero">
   <div class="mosquito-video-grid" aria-hidden="true">
     <video muted loop playsinline preload="metadata">
@@ -100,14 +103,12 @@ html {
       <source src="{{ '/assets/video/flower.mp4' | relative_url }}" type="video/mp4">
     </video>
   </div>
-<h1>odor blend encoding</h1>
+
+  <h1>odor blend encoding</h1>
   <button id="mosquito-video-toggle" type="button">Play background videos</button>
 </section>
 
-
 During my postdoc, I am following the natural history of the dengue mosquito Aedes aegypti. Around 5,000 years ago, it began to specialize on humans, evolving from an ancestor that bit a variety of animals. I study how the anatomy and function of olfactory circuits differ between host-generalist and human-specialist mosquitoes, and how these differences relate to the evolution of host preference.
-
-
 
 <figure class="mosquito-image-banner">
   <img src="{{ '/assets/img/transgenics.jpg' | relative_url }}"
@@ -115,6 +116,7 @@ During my postdoc, I am following the natural history of the dengue mosquito Aed
        loading="lazy"
        decoding="async">
 </figure>
+
 <script>
 (() => {
   const videos = [...document.querySelectorAll(".mosquito-video-grid video")];
@@ -166,3 +168,4 @@ During my postdoc, I am following the natural history of the dengue mosquito Aed
     playVideos();
   }
 })();
+</script>
