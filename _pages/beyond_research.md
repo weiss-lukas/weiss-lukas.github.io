@@ -39,6 +39,41 @@ I sing with the [New York City Gay Men’s Chorus](https://nycgmc.org/).
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
       crossorigin="anonymous">
 
+<style>
+  #queer-reading-map.leaflet-container {
+    background: #fff;
+  }
+
+  .reading-flag-pin::before {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 3px;
+    width: 20px;
+    height: 14px;
+    background: linear-gradient(
+      to bottom,
+      #e40303 0% 16.67%,
+      #ff8c00 16.67% 33.33%,
+      #ffed00 33.33% 50%,
+      #008026 50% 66.67%,
+      #004dff 66.67% 83.33%,
+      #750787 83.33% 100%
+    );
+    box-shadow: 0 0 0 1px #333;
+  }
+
+  .reading-flag-pin::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 2px;
+    width: 2px;
+    background: #333;
+  }
+</style>
+
 <div id="queer-reading-map"
      role="region"
      aria-labelledby="queer-reading-heading"
@@ -119,6 +154,7 @@ I sing with the [New York City Gay Men’s Chorus](https://nycgmc.org/).
   const map = L.map(mapElement, {
     crs: L.CRS.Simple,
     minZoom: -10,
+    zoomSnap: 0,
     scrollWheelZoom: false,
     maxBounds: bounds
   });
@@ -127,7 +163,15 @@ I sing with the [New York City Gay Men’s Chorus](https://nycgmc.org/).
     alt: "Hand-drawn map of book settings"
   }).addTo(map);
 
-  map.fitBounds(bounds);
+  map.fitBounds(bounds, { padding: [8, 8] });
+
+  const prideFlagIcon = L.divIcon({
+    className: "reading-flag-pin",
+    iconSize: [24, 24],
+    iconAnchor: [3, 24],
+    popupAnchor: [10, -24],
+    tooltipAnchor: [20, -17]
+  });
 
   // Books at the same image position share one pin.
   const locations = new Map();
@@ -173,10 +217,11 @@ I sing with the [New York City Gay Men’s Chorus](https://nycgmc.org/).
       popup.append(book.cloneNode(true));
     }
 
-    L.marker(position, { alt: labels.join(", ") })
+    const marker = L.marker(position, { icon: prideFlagIcon })
       .addTo(map)
       .bindTooltip(tooltip)
       .bindPopup(popup);
+    marker.getElement().setAttribute("aria-label", labels.join(", "));
   }
 
   if (!isEditing) return;
@@ -191,6 +236,7 @@ I sing with the [New York City Gay Men’s Chorus](https://nycgmc.org/).
       draftPin.setLatLng(latlng);
     } else {
       draftPin = L.marker(latlng, {
+        icon: prideFlagIcon,
         draggable: true,
         title: "Draft book pin"
       }).addTo(map);
