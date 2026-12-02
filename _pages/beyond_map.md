@@ -4,6 +4,14 @@ title: queer reading map
 permalink: /beyond_research/reading/
 nav: false
 ---
+<h2 id="queer-reading-heading">Queer Reading Map</h2>
+<p>Queer literature I’m reading, mapped by where the books are set.</p>
+
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="anonymous">
+
 <style>
   #queer-reading-map.leaflet-container {
     background: #fff;
