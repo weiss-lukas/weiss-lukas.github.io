@@ -39,9 +39,9 @@ body::before {
   position: absolute;
   inset: 0 0 auto;
   height: var(--about-banner-height);
-  background: url('{{ "/assets/img/Picture1.png" | relative_url }}')
+  background: url('{{ "/assets/img/antenna.png" | relative_url }}')
     center / cover no-repeat;
-  opacity: 0.35;
+  opacity: 0.95;
   z-index: -1;
   pointer-events: none;
 }
