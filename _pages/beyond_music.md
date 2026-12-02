@@ -4,7 +4,6 @@ title: Music
 permalink: /beyond_research/music/
 nav: false
 ---
-## Music
 
 I sing with the [New York City Gay Men’s Chorus](https://nycgmc.org/).
 
