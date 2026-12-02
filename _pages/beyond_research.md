@@ -44,33 +44,30 @@ I sing with the [New York City Gay Men’s Chorus](https://nycgmc.org/).
     background: #fff;
   }
 
-  .reading-flag-pin::before {
+  .reading-book-pin::before,
+  .reading-book-pin::after {
     content: "";
     position: absolute;
-    top: 1px;
-    left: 3px;
-    width: 20px;
-    height: 14px;
-    background: linear-gradient(
-      to bottom,
-      #e40303 0% 16.67%,
-      #ff8c00 16.67% 33.33%,
-      #ffed00 33.33% 50%,
-      #008026 50% 66.67%,
-      #004dff 66.67% 83.33%,
-      #750787 83.33% 100%
+    top: 4px;
+    width: 13px;
+    height: 15px;
+    box-sizing: border-box;
+    border: 2px solid #63394b;
+    background: repeating-linear-gradient(
+      to bottom, #fff6dc 0 3px, #dbc8a6 3px 4px
     );
-    box-shadow: 0 0 0 1px #333;
   }
 
-  .reading-flag-pin::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 2px;
-    width: 2px;
-    background: #333;
+  .reading-book-pin::before {
+    left: 1px;
+    border-radius: 3px 1px 0 3px;
+    transform: skewY(12deg);
+  }
+
+  .reading-book-pin::after {
+    left: 14px;
+    border-radius: 1px 3px 3px 0;
+    transform: skewY(-12deg);
   }
 </style>
 
@@ -165,12 +162,12 @@ I sing with the [New York City Gay Men’s Chorus](https://nycgmc.org/).
 
   map.fitBounds(bounds, { padding: [8, 8] });
 
-  const prideFlagIcon = L.divIcon({
-    className: "reading-flag-pin",
-    iconSize: [24, 24],
-    iconAnchor: [3, 24],
-    popupAnchor: [10, -24],
-    tooltipAnchor: [20, -17]
+  const bookPinIcon = L.divIcon({
+    className: "reading-book-pin",
+    iconSize: [28, 22],
+    iconAnchor: [14, 21],
+    popupAnchor: [0, -21],
+    tooltipAnchor: [14, -12]
   });
 
   // Books at the same image position share one pin.
@@ -217,7 +214,7 @@ I sing with the [New York City Gay Men’s Chorus](https://nycgmc.org/).
       popup.append(book.cloneNode(true));
     }
 
-    const marker = L.marker(position, { icon: prideFlagIcon })
+    const marker = L.marker(position, { icon: bookPinIcon })
       .addTo(map)
       .bindTooltip(tooltip)
       .bindPopup(popup);
@@ -236,7 +233,7 @@ I sing with the [New York City Gay Men’s Chorus](https://nycgmc.org/).
       draftPin.setLatLng(latlng);
     } else {
       draftPin = L.marker(latlng, {
-        icon: prideFlagIcon,
+        icon: bookPinIcon,
         draggable: true,
         title: "Draft book pin"
       }).addTo(map);
