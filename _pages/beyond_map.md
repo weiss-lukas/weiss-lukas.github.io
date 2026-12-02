@@ -17,30 +17,27 @@ nav: false
     background: #fff;
   }
 
-  .reading-book-pin::before,
-  .reading-book-pin::after {
+  .reading-pushpin::before {
     content: "";
     position: absolute;
-    top: 4px;
-    width: 13px;
-    height: 15px;
-    box-sizing: border-box;
-    border: 2px solid #63394b;
-    background: repeating-linear-gradient(
-      to bottom, #fff6dc 0 3px, #dbc8a6 3px 4px
-    );
+    top: 10px;
+    left: 10px;
+    width: 2px;
+    height: 14px;
+    background: #50545a;
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
   }
 
-  .reading-book-pin::before {
-    left: 1px;
-    border-radius: 3px 1px 0 3px;
-    transform: skewY(12deg);
-  }
-
-  .reading-book-pin::after {
-    left: 14px;
-    border-radius: 1px 3px 3px 0;
-    transform: skewY(-12deg);
+  .reading-pushpin::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #555, #181818 58%, #000);
+    box-shadow: 0 1px 2px #0005;
   }
 </style>
 
@@ -135,12 +132,12 @@ nav: false
 
   map.fitBounds(bounds, { padding: [8, 8] });
 
-  const bookPinIcon = L.divIcon({
-    className: "reading-book-pin",
-    iconSize: [28, 22],
-    iconAnchor: [14, 21],
-    popupAnchor: [0, -21],
-    tooltipAnchor: [14, -12]
+  const pushpinIcon = L.divIcon({
+    className: "reading-pushpin",
+    iconSize: [22, 24],
+    iconAnchor: [11, 24],
+    popupAnchor: [0, -23],
+    tooltipAnchor: [9, -17]
   });
 
   // Books at the same image position share one pin.
@@ -187,10 +184,11 @@ nav: false
       popup.append(book.cloneNode(true));
     }
 
-    const marker = L.marker(position, { icon: bookPinIcon })
+    const marker = L.marker(position, { icon: pushpinIcon })
       .addTo(map)
       .bindTooltip(tooltip)
       .bindPopup(popup);
+
     marker.getElement().setAttribute("aria-label", labels.join(", "));
   }
 
@@ -206,7 +204,7 @@ nav: false
       draftPin.setLatLng(latlng);
     } else {
       draftPin = L.marker(latlng, {
-        icon: bookPinIcon,
+        icon: pushpinIcon,
         draggable: true,
         title: "Draft book pin"
       }).addTo(map);
@@ -258,4 +256,3 @@ nav: false
   });
 })();
 </script>
-
