@@ -104,7 +104,7 @@ html {
     </video>
   </div>
 
-  <h1>Mosquito Research</h1>
+  <h1>odor blend encoding</h1>
   <button id="mosquito-video-toggle" type="button">Play background videos</button>
 </section>
 
