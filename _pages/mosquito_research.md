@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Mosquito Research
+title: mosquito Research
 permalink: /mosquito-research/
 nav: false
 nav_order: 3
