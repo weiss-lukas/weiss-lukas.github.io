@@ -1,14 +1,14 @@
 ---
 layout: null
-title: Beyond Research
+title: beyond research
 nav: true
 nav_order: 4
 dropdown: true
 children:
-  - title: Music
+  - title: music
     permalink: /beyond_research/music/
-  - title: Reading Map
+  - title:   queer reading Map
     permalink: /beyond_research/reading/
-  - title: "Service & Outreach"
+  - title: service and outreach
     permalink: /beyond_research/service/
 ---
