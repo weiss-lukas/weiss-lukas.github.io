@@ -4,7 +4,6 @@ title: queer reading map
 permalink: /beyond_research/reading/
 nav: false
 ---
-<h2 id="queer-reading-heading">Queer Reading Map</h2>
 <p>Queer literature I’m reading, mapped by where the books are set.</p>
 
 <link rel="stylesheet"
