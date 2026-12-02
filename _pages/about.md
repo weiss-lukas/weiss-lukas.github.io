@@ -41,7 +41,7 @@ html {
   height: clamp(140px, 22vw, 320px);
   margin-inline: calc(50% - 50vw);
   margin-bottom: 24px;
-  background: url('{{ "/assets/img/Picture1.png" | relative_url }}')
+  background: url('{{ "/assets/img/antenna.png" | relative_url }}')
     center / cover no-repeat;
   opacity: 0.35;
   pointer-events: none;
