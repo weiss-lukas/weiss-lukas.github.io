@@ -108,7 +108,15 @@ html {
   <button id="mosquito-video-toggle" type="button">Play background videos</button>
 </section>
 
+
+
+
 During my postdoc, I am following the natural history of the dengue mosquito Aedes aegypti. Around 5,000 years ago, it began to specialize on humans, evolving from an ancestor that bit a variety of animals. I study how the anatomy and function of olfactory circuits differ between host-generalist and human-specialist mosquitoes, and how these differences relate to the evolution of host preference.
+
+
+
+
+
 
 <figure class="mosquito-image-banner">
   <img src="{{ '/assets/img/transgenics.jpg' | relative_url }}"
