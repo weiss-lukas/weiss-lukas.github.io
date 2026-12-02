@@ -7,3 +7,10 @@ html[data-theme="dark"] {
   --global-theme-color: #A2BD70;
   --global-hover-color: #C0D69A;
 }
+
+@media (min-width: 576px) and (hover: hover) and (pointer: fine) {
+  #navbar .dropdown:has(.dropdown-item[href$="/beyond_research/music/"]):hover > .dropdown-menu {
+    display: block;
+    margin-top: 0;
+  }
+}
