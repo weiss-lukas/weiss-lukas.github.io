@@ -45,16 +45,37 @@ I sing with the [New York City Gay Men’s Chorus](https://nycgmc.org/).
      style="width: 100%; height: clamp(320px, 55vw, 520px); border-radius: 8px;">
 </div>
 
+<form id="reading-map-editor" hidden style="margin-top: 1rem;">
+  <p>Click the drawing to place a pin. Drag it to adjust the position.</p>
+
+  <p><label>Title <input name="title" required></label></p>
+  <p><label>Author <input name="author" required></label></p>
+  <p><label>Place <input name="place"></label></p>
+  <p><label>Reading status <input name="status"></label></p>
+  <p><label>Note <textarea name="note" rows="2"></textarea></label></p>
+  <p><label>Book link <input name="url" type="url"></label></p>
+
+  <button type="submit">Copy book entry</button>
+  <p id="reading-map-message" role="status"></p>
+
+  <label for="reading-map-yaml">YAML to paste into GitHub</label>
+  <textarea id="reading-map-yaml" rows="9" readonly
+            style="display: block; width: 100%;"></textarea>
+</form>
+
 <details style="margin-top: 1rem;">
   <summary>View the reading list</summary>
   <ul id="queer-reading-list">
     {% for book in site.data.queer_books %}
-      <li data-latitude="{{ book.latitude | escape }}"
-          data-longitude="{{ book.longitude | escape }}">
+      <li data-x="{{ book.x | escape }}" data-y="{{ book.y | escape }}">
         <div class="reading-book">
           <strong class="reading-book-title">{{ book.title | escape }}</strong>
           <span class="reading-book-author"> — {{ book.author | escape }}</span>
-          <div>{{ book.place | escape }}{% if book.status %} · {{ book.status | escape }}{% endif %}</div>
+          {% if book.place or book.status %}
+            <div>
+              {{ book.place | escape }}{% if book.place and book.status %} · {% endif %}{{ book.status | escape }}
+            </div>
+          {% endif %}
           {% if book.note %}<p>{{ book.note | escape }}</p>{% endif %}
           {% if book.url %}<a href="{{ book.url | escape }}">View book</a>{% endif %}
         </div>
@@ -68,42 +89,72 @@ I sing with the [New York City Gay Men’s Chorus](https://nycgmc.org/).
         crossorigin="anonymous"></script>
 
 <script>
-(() => {
+(async () => {
   const mapElement = document.getElementById("queer-reading-map");
+  const editor = document.getElementById("reading-map-editor");
+  const message = document.getElementById("reading-map-message");
+  const output = document.getElementById("reading-map-yaml");
+  const isEditing = new URLSearchParams(window.location.search).get("edit") === "1";
 
   if (!window.L) {
-    mapElement.hidden = true;
+    mapElement.textContent = "The map could not load. The reading list is below.";
     return;
   }
 
-  const map = L.map(mapElement, { scrollWheelZoom: false }).setView([25, 0], 2);
+  const drawingUrl = {{ '/assets/img/hand-drawn-map.webp' | relative_url | jsonify }};
+  const drawing = new Image();
+  drawing.src = drawingUrl;
 
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  try {
+    await drawing.decode();
+  } catch {
+    mapElement.textContent = "The map image could not load. The reading list is below.";
+    return;
+  }
+
+  const width = drawing.naturalWidth;
+  const height = drawing.naturalHeight;
+  const bounds = L.latLngBounds([0, 0], [height, width]);
+
+  const map = L.map(mapElement, {
+    crs: L.CRS.Simple,
+    minZoom: -10,
+    scrollWheelZoom: false,
+    maxBounds: bounds
+  });
+
+  L.imageOverlay(drawingUrl, bounds, {
+    alt: "Hand-drawn map of book settings"
   }).addTo(map);
 
+  map.fitBounds(bounds);
+
+  // Books at the same image position share one pin.
   const locations = new Map();
 
   for (const entry of document.querySelectorAll("#queer-reading-list li")) {
-    const { latitude, longitude } = entry.dataset;
-    if (!latitude || !longitude) continue;
+    const { x, y } = entry.dataset;
+    if (!x || !y) continue;
 
-    const lat = Number(latitude);
-    const lng = Number(longitude);
-    if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
-    if (Math.abs(lat) > 90 || Math.abs(lng) > 180) continue;
+    const horizontal = Number(x);
+    const vertical = Number(y);
+    const validPosition = [horizontal, vertical].every(
+      value => Number.isFinite(value) && value >= 0 && value <= 1
+    );
+    if (!validPosition) continue;
 
-    const key = `${lat},${lng}`;
+    const key = `${horizontal},${vertical}`;
     if (!locations.has(key)) {
-      locations.set(key, { coordinates: [lat, lng], books: [] });
+      locations.set(key, {
+        position: [height * (1 - vertical), width * horizontal],
+        books: []
+      });
     }
+
     locations.get(key).books.push(entry.querySelector(".reading-book"));
   }
 
-  const bounds = [];
-
-  for (const { coordinates, books } of locations.values()) {
+  for (const { position, books } of locations.values()) {
     const tooltip = document.createElement("div");
     const popup = document.createElement("div");
     const labels = [];
@@ -122,18 +173,72 @@ I sing with the [New York City Gay Men’s Chorus](https://nycgmc.org/).
       popup.append(book.cloneNode(true));
     }
 
-    L.marker(coordinates, { alt: labels.join(", ") })
+    L.marker(position, { alt: labels.join(", ") })
       .addTo(map)
       .bindTooltip(tooltip)
       .bindPopup(popup);
-
-    bounds.push(coordinates);
   }
 
-  if (bounds.length === 1) {
-    map.setView(bounds[0], 5);
-  } else if (bounds.length > 1) {
-    map.fitBounds(bounds, { padding: [30, 30], maxZoom: 5 });
-  }
+  if (!isEditing) return;
+
+  editor.hidden = false;
+  let draftPin;
+
+  map.on("click", ({ latlng }) => {
+    if (!bounds.contains(latlng)) return;
+
+    if (draftPin) {
+      draftPin.setLatLng(latlng);
+    } else {
+      draftPin = L.marker(latlng, {
+        draggable: true,
+        title: "Draft book pin"
+      }).addTo(map);
+    }
+
+    message.textContent = "Pin placed. Fill in the book details below.";
+  });
+
+  editor.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!draftPin || !bounds.contains(draftPin.getLatLng())) {
+      message.textContent = "Place the pin inside the drawing first.";
+      return;
+    }
+
+    const fields = new FormData(editor);
+    const title = fields.get("title").trim();
+    const author = fields.get("author").trim();
+
+    if (!title || !author) {
+      message.textContent = "Enter a title and author.";
+      return;
+    }
+
+    const { lat, lng } = draftPin.getLatLng();
+    const lines = [
+      `- title: ${JSON.stringify(title)}`,
+      `  author: ${JSON.stringify(author)}`,
+      `  x: ${(lng / width).toFixed(6)}`,
+      `  y: ${(1 - lat / height).toFixed(6)}`
+    ];
+
+    for (const name of ["place", "status", "note", "url"]) {
+      const value = fields.get(name).trim();
+      if (value) lines.push(`  ${name}: ${JSON.stringify(value)}`);
+    }
+
+    output.value = lines.join("\n") + "\n";
+
+    try {
+      await navigator.clipboard.writeText(output.value);
+      message.textContent = "Copied. Paste the entry into _data/queer_books.yml.";
+    } catch {
+      output.focus();
+      output.select();
+      message.textContent = "Copy the selected YAML into _data/queer_books.yml.";
+    }
+  });
 })();
 </script>
